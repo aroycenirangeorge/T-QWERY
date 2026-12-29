@@ -1,5 +1,8 @@
 import type { QueryResponse, TableMeta, WorkspaceResponse } from "./types";
 
+const RAW_BASE = import.meta.env.VITE_API_BASE_URL?.trim();
+export const API_BASE_URL = RAW_BASE ? RAW_BASE.replace(/\/+$/, "") : "";
+
 export async function createWorkspace(): Promise<WorkspaceResponse> {
   const res = await fetch("/api/v1/workspaces", { method: "POST" });
   if (!res.ok) throw new Error(await res.text());
