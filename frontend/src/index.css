@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --desk: #d7d4ca;
+  --paper: #fffef9;
+  --band: #edf5e9;
+  --sunken: #f5f5ec;
+  --ink: #1c2a20;
+  --muted: #59685d;
+  --line: #c7d2c4;
+  --accent: #286044;
+  --accent-ink: #ffffff;
+  --accent-soft: #e2eee3;
+  --run: #edb44d;
+  --run-ink: #2a210e;
+  --danger: #a93425;
+  --danger-soft: #f8e9e4;
+
+  --code-bg: #bac8cb;
+  --code-line: #96a9ad;
+  --code-ink: #22343b;
+  --code-muted: #52666d;
+  --code-keyword: #78470d;
+  --code-string: #14583e;
+  --code-number: #194d7f;
+  --code-fn: #654284;
+}
+
+.dark {
+  color-scheme: dark;
+  --desk: #101612;
+  --paper: #1a241d;
+  --band: #243328;
+  --sunken: #151f18;
+  --ink: #e4eadf;
+  --muted: #a1b0a3;
+  --line: #3a4b3e;
+  --accent: #91c6a0;
+  --accent-ink: #102015;
+  --accent-soft: #293d30;
+  --run: #e7b958;
+  --run-ink: #231b0b;
+  --danger: #ff9a83;
+  --danger-soft: #3b2521;
+  --code-bg: #23313b;
+  --code-line: #3d4d58;
+  --code-ink: #e9eef2;
+  --code-muted: #b2c0c8;
+  --code-keyword: #efc16b;
+  --code-string: #88d3a9;
+  --code-number: #91c6f4;
+  --code-fn: #c6a9f5;
+}
+
+@theme inline {
+  --font-sans: "Courier Prime", "Courier New", monospace;
+  --font-mono: "Courier Prime", "Courier New", monospace;
+  --color-ground: var(--desk);
+  --color-surface: var(--paper);
+  --color-band: var(--band);
+  --color-sunken: var(--sunken);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-run: var(--run);
+  --color-run-ink: var(--run-ink);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-code-bg: var(--code-bg);
+  --color-code-line: var(--code-line);
+  --color-code-ink: var(--code-ink);
+  --color-code-muted: var(--code-muted);
+}
+
+@layer base {
+  body {
+    min-width: 320px;
+    background: var(--desk);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+  }
+  button:not(:disabled), select, summary { cursor: pointer; }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply border border-line bg-surface;
+    box-shadow: 2px 3px 0 rgb(28 42 32 / 0.06);
+  }
+  .field {
+    @apply w-full min-w-0 border border-line bg-sunken px-3 py-2 text-[13px] text-ink placeholder:text-muted;
+  }
+  .btn-quiet {
+    @apply border border-line bg-surface px-3 py-1.5 text-[13px] font-bold text-ink transition-colors hover:bg-band disabled:opacity-50;
+  }
+  .segmented {
+    @apply inline-flex gap-0.5 border border-line bg-sunken p-0.5;
+  }
+  .segmented > button {
+    @apply px-3 py-1 text-[13px] font-bold text-muted transition-colors hover:text-ink;
+  }
+  .segmented > button[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+}
+
+.code-layer {
+  margin: 0;
+  padding: 14px 16px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 22px;
+  font-variant-ligatures: none;
+  letter-spacing: 0;
+  white-space: pre;
+  tab-size: 2;
+}
+.code-input {
+  color: transparent;
+  caret-color: var(--code-ink);
+  background: transparent;
+  resize: none;
+}
+.code-input::selection { background: rgb(157 201 244 / 0.3); }
+.code-input:focus-visible { outline: none; }
+.editor:focus-within { box-shadow: 0 0 0 2px var(--accent); }
+.query-editor-header {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.query-editor-header .shortcut { opacity: 0.78; }
+.tok-keyword { color: var(--code-keyword); font-weight: 700; }
+.tok-string { color: var(--code-string); }
+.tok-number { color: var(--code-number); }
+.tok-fn { color: var(--code-fn); }
+.tok-comment { color: var(--code-muted); }
+
+.greenbar tbody tr:nth-child(6n + 1),
+.greenbar tbody tr:nth-child(6n + 2),
+.greenbar tbody tr:nth-child(6n + 3) { background: var(--band); }
+
+.running-bar { animation: slide 1.1s ease-in-out infinite; }
+@keyframes slide {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(350%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
