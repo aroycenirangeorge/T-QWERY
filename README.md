@@ -124,6 +124,6 @@ Contributions are welcome. Please keep changes focused, add or update tests for 
 
 ## Author
 
-AJ Royce Niran George · [GitHub](https://github.com/aroycenirangeorge) · [LinkedIn](https://www.linkedin.com/in/ajroycenirangeorge)
+AJ Royce Niran George · [GitHub](https://github.com/aroycenirangeorge) · [LinkedIn](https://www.linkedin.com/in/ajroycenirangeorge) · [Email](mailto:syncwithajnira@gmail.com)
 
 *Forged with all love, no hate. N!RA*
