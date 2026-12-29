@@ -22,23 +22,6 @@ CSV uploads are limited to 10 MB per file. The upload flow allows up to 10 table
 - Python 3.10 or later
 - Node.js 20 or later
 
-## Quick start
-
-```bash
-python3 -m venv .venv
-.venv/bin/pip install -r backend/requirements.txt
-npm --prefix frontend install
-./scripts/dev.sh
-```
-
-Open [http://localhost:5173](http://localhost:5173). The API runs on port 8000, with interactive documentation at [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs).
-
-The development script accepts `API_HOST`, `API_PORT`, and `VITE_PORT` overrides:
-
-```bash
-API_PORT=8080 VITE_PORT=5174 ./scripts/dev.sh
-```
-
 ## Database configuration
 
 Without `MYSQL_DSN`, T-QWERY uses DuckDB. If `MYSQL_DSN` is set to a reachable MySQL server, it uses MySQL; otherwise it logs a warning and falls back to DuckDB.
@@ -111,6 +94,23 @@ The automated suite currently covers backend behavior. The MySQL adapter and fro
 ![Chart results for a grouped query, with the Bar visualization selected](docs/screenshots/chart-results.png)
 
 *Example grouped query displayed as a bar chart, with the available chart types and data columns shown above it.*
+
+## Setup Instructions
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r backend/requirements.txt
+npm --prefix frontend install
+./scripts/dev.sh
+```
+
+Open [http://localhost:5173](http://localhost:5173). The API runs on port 8000, with interactive documentation at [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs).
+
+The development script accepts `API_HOST`, `API_PORT`, and `VITE_PORT` overrides:
+
+```bash
+API_PORT=8080 VITE_PORT=5174 ./scripts/dev.sh
+```
 
 ## Limitations
 
