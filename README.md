@@ -112,6 +112,14 @@ The development script accepts `API_HOST`, `API_PORT`, and `VITE_PORT` overrides
 API_PORT=8080 VITE_PORT=5174 ./scripts/dev.sh
 ```
 
+For a separately hosted production API, set `VITE_API_BASE_URL` when building the frontend:
+
+```bash
+VITE_API_BASE_URL=https://api.example.com npm --prefix frontend run build
+```
+
+Leave it unset when the UI and API share an origin. For separate origins, configure the API to allow requests from the UI origin through CORS.
+
 ## Limitations
 
 T-QWERY is intended for local development and trusted environments. It has no authentication or rate limiting, and workspace state is held in one server process and lost on restart. Queries have a row limit but no execution-time or memory limit.
